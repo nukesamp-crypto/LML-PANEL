@@ -12227,6 +12227,7 @@ return '<div class="lml-modal" id="lmlPlaceModal"><div class="lml-modal-card">'
 +'<div class="lml-region-grid" id="lmlPlaceGrid"></div>'
 +'<div style="margin-top:14px"><button class="lml-glow" id="lmlPlaceSave" style="width:100%;padding:12px;border:0;border-radius:12px;color:#fff;font-weight:900;font-size:13px;cursor:pointer">✅ اعمال ریجن</button></div>'
 +'<div id="lmlPlaceStatus" style="margin-top:9px;font-size:11px;color:#94a3b8;text-align:center"></div>'
++'<div id="lmlTokenBox" style="display:none;margin-top:12px;padding:12px;border-radius:12px;border:1px solid rgba(251,191,36,.35);background:rgba(251,191,36,.08)"><div style="font-size:11px;color:#fbbf24;font-weight:700;margin-bottom:7px">🔑 توکن API کلادفلر را وارد کنید (فقط یک بار — ذخیره می‌شود):</div><input id="lmlTokenInput" type="password" placeholder="API Token" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:12px;box-sizing:border-box"><button id="lmlTokenSave" class="lml-glow" style="width:100%;margin-top:8px;padding:10px;border:0;border-radius:10px;color:#fff;font-weight:900;cursor:pointer">💾 ذخیره توکن و اعمال</button></div>'
 +'</div></div>';
 }
 function lmlRenderPlace(){
@@ -12240,29 +12241,15 @@ var sel=(state.reg===r.id)?" sel":"";
 return '<div class="lml-region-btn'+sel+'" data-id="'+r.id+'" data-iso="'+isoFromEmoji(r.emoji)+'"><span style="font-size:17px">'+(r.emoji||"🌐")+'</span><div><div>'+r.id+'</div><div style="opacity:.7;font-size:10px">'+(r.location||r.name||"")+'</div></div></div>';
 }).join("");
 }
+function lmlDoSave(tk){var reg=state.reg;var st=$("lmlPlaceStatus");if(st)st.textContent="در حال اعمال ریجن...";var payload={region:reg,iso:state.iso};if(tk)payload.cf_token=tk;lmlFetch("/api/update-placement",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}).then(function(r){return r.json().catch(function(){return {};});}).then(function(j){if(j&&j.error==="TOKEN_REQUIRED"){if(st)st.textContent="";var tb=$("lmlTokenBox");if(tb)tb.style.display="block";lmlToast("توکن کلادفلر لازم است 🔑","warn");return;}if(j&&j.error){if(st)st.textContent="";lmlToast("خطا: "+j.error,"error");return;}if(st)st.textContent="✅ ریجن با موفقیت اعمال شد";lmlToast("ریجن با موفقیت اعمال شد ✅","success");try{var cap=$("lmlPlaceCap");if(cap)cap.textContent=(reg==="smart"?"Smart":reg==="off"?"Off":reg);}catch(e2){}setTimeout(function(){modal.classList.remove("show");},800);}).catch(function(){if(st)st.textContent="";lmlToast("خطای شبکه","error");});}
 function lmlBindPlace(){
 var modal=$("lmlPlaceModal");if(!modal)return;
 modal.addEventListener("click",function(e){
 var t=e.target;
-while(t&&t!==modal&&!t.getAttribute("data-id")){if(t.id==="lmlPlaceClose"||t.id==="lmlPlaceSave"||t.id==="lmlPlaceTabs")break;t=t.parentNode;}
+while(t&&t!==modal&&!t.getAttribute("data-id")){if(t.id==="lmlPlaceClose"||t.id==="lmlPlaceSave"||t.id==="lmlTokenSave"||t.id==="lmlPlaceTabs")break;t=t.parentNode;}
 if(!t||t===modal)return;
 if(t.id==="lmlPlaceClose"){modal.classList.remove("show");return;}
-if(t.id==="lmlPlaceSave"){
-var reg=state.reg;
-if(!reg){lmlToast("ابتدا یک ریجن را انتخاب کنید","warn");return;}
-var st=$("lmlPlaceStatus");if(st)st.textContent="در حال اعمال ریجن...";
-lmlFetch("/api/update-placement",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({region:reg,iso:state.iso})})
-.then(function(r){return r.json().catch(function(){return {};});})
-.then(function(j){
-if(j&&j.error){if(st)st.textContent="";lmlToast("خطا: "+j.error,"error");return;}
-if(st)st.textContent="✅ ریجن با موفقیت اعمال شد";
-lmlToast("ریجن با موفقیت اعمال شد ✅","success");
-try{var cap=$("lmlPlaceCap");if(cap)cap.textContent=(reg==="smart"?"Smart":reg==="off"?"Off":reg);}catch(e2){}
-setTimeout(function(){modal.classList.remove("show");},800);
-})
-.catch(function(){if(st)st.textContent="";lmlToast("خطای شبکه","error");});
-return;
-}
+if(t.id==="lmlPlaceSave"){if(!state.reg){lmlToast("ابتدا یک ریجن را انتخاب کنید","warn");return;}lmlDoSave("");return;}if(t.id==="lmlTokenSave"){var ti=$("lmlTokenInput");var tv=ti?String(ti.value||"").trim():"";if(!tv){lmlToast("توکن را وارد کنید","warn");return;}lmlDoSave(tv);return;}
 var idEl=t;
 if(idEl&&idEl.getAttribute&&idEl.getAttribute("data-id")){
 state.reg=idEl.getAttribute("data-id");
