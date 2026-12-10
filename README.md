@@ -8,7 +8,7 @@
 <a href="https://workers.cloudflare.com"><img src="https://img.shields.io/badge/Cloudflare-Workers-F38020?style=for-the-badge&logo=cloudflare&logoColor=white&labelColor=0a1330" alt="Cloudflare Workers"></a>
 <img src="https://img.shields.io/badge/D1-Database-22d3ee?style=for-the-badge&labelColor=0a1330" alt="D1">
 <img src="https://img.shields.io/badge/VLESS-WS%20%C2%B7%20TLS-8b5cf6?style=for-the-badge&labelColor=0a1330" alt="VLESS">
-<img src="https://img.shields.io/badge/version-1.0.7-ffc53d?style=for-the-badge&labelColor=0a1330" alt="version">
+<img src="https://img.shields.io/badge/version-1.0.6-ffc53d?style=for-the-badge&labelColor=0a1330" alt="version">
 
 <br><br>
 
@@ -196,20 +196,6 @@ DB
 | `/singbox/…` | کانفیگ sing-box |
 | `/v2json/…` | خروجی JSON |
 | `/api/backup` و `/api/restore` | بکاپ و ریستور |
-
-<details>
-<summary><b>تازه‌های نسخه 1.0.7</b></summary>
-
-<br>
-
-- 🌐 **تغییر ریجن / Smart Placement** — انتخاب دیتاسنتر از AWS و Azure و GCP با پرچم کشورها (۱۳۵ ریجن) + حالت خودکار و خاموش
-- 💎 دکمه شیشه‌ای «باز کردن پنل» در ربات تلگرام — پنل مستقیم داخل تلگرام باز می‌شود
-- 🔌 نمایش پورت‌ها در کارت‌های نودهای کشورها و پورتال کاربران
-- ✨ ظاهر شیشه‌ای و درخشان (Glass & Glow) برای دکمه‌ها و ریجن‌ها
-- 🤖 لینک درست ربات تلگرام در تنظیمات (با getMe به‌جای توکن)
-- ⚡ رفع خاموش شدن خودکار بهینه‌ساز + کاهش حجم فایل به زیر ۱ مگابایت
-
-</details>
 
 <details>
 <summary><b>تازه‌های نسخه 1.0.6</b></summary>
